@@ -1,0 +1,23 @@
+{
+  "name": "haku-anilist",
+  "private": true,
+  "type": "module",
+  "description": "Your AniList on Haku displays: what airs next, what to watch, and your lists.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "check": "haku check",
+    "build": "haku build",
+    "preview": "haku preview",
+    "dev": "haku dev",
+    "verify": "haku verify",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "haku-sdk": "0.7.0",
+    "typescript": "5.9.3"
+  }
+}

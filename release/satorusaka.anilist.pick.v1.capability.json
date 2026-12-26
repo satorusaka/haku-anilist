@@ -1,0 +1,92 @@
+{
+  "name": "satorusaka.anilist.pick.v1",
+  "report": {
+    "type": "object",
+    "required": [
+      "count",
+      "title",
+      "detail",
+      "about",
+      "score",
+      "still",
+      "poster",
+      "items"
+    ],
+    "properties": {
+      "count": {
+        "type": "number"
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "detail": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "about": {
+        "type": "string",
+        "maxLength": 320
+      },
+      "score": {
+        "type": "string",
+        "maxLength": 8
+      },
+      "still": {
+        "type": "string",
+        "maxLength": 160,
+        "format": "picture",
+        "nullable": true
+      },
+      "poster": {
+        "type": "string",
+        "maxLength": 160,
+        "format": "picture",
+        "nullable": true
+      },
+      "items": {
+        "type": "array",
+        "maxItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "ready"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 24
+            },
+            "ready": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  },
+  "actions": {
+    "start": {
+      "args": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 24
+          }
+        }
+      }
+    },
+    "again": {
+      "args": {
+        "type": "object",
+        "required": [],
+        "properties": {}
+      }
+    }
+  }
+}

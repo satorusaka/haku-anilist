@@ -1,0 +1,62 @@
+{
+  "name": "satorusaka.anilist.schedule.v1",
+  "report": {
+    "type": "object",
+    "required": [
+      "count",
+      "today",
+      "items"
+    ],
+    "properties": {
+      "count": {
+        "type": "number"
+      },
+      "today": {
+        "type": "number"
+      },
+      "items": {
+        "type": "array",
+        "maxItems": 60,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "note",
+            "at",
+            "poster",
+            "later"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 24
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "at": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "poster": {
+              "type": "string",
+              "maxLength": 160,
+              "format": "picture",
+              "nullable": true
+            },
+            "later": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  },
+  "actions": {}
+}

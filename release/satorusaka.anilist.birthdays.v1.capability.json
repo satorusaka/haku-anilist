@@ -1,0 +1,71 @@
+{
+  "name": "satorusaka.anilist.birthdays.v1",
+  "report": {
+    "type": "object",
+    "required": [
+      "count",
+      "name",
+      "from",
+      "face",
+      "items"
+    ],
+    "properties": {
+      "count": {
+        "type": "number"
+      },
+      "name": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "from": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "face": {
+        "type": "string",
+        "maxLength": 160,
+        "format": "picture",
+        "nullable": true
+      },
+      "items": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "short",
+            "from",
+            "face"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 24
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "short": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "from": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "face": {
+              "type": "string",
+              "maxLength": 160,
+              "format": "picture",
+              "nullable": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "actions": {}
+}

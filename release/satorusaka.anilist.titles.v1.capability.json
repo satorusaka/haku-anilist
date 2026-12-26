@@ -1,0 +1,205 @@
+{
+  "name": "satorusaka.anilist.titles.v1",
+  "report": {
+    "type": "object",
+    "required": [
+      "count",
+      "label",
+      "items",
+      "rows"
+    ],
+    "properties": {
+      "count": {
+        "type": "number"
+      },
+      "label": {
+        "type": "string",
+        "maxLength": 64
+      },
+      "items": {
+        "type": "array",
+        "maxItems": 36,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "detail",
+            "progress",
+            "score",
+            "poster"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 24
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "detail": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "progress": {
+              "type": "string",
+              "maxLength": 16
+            },
+            "score": {
+              "type": "string",
+              "maxLength": 8
+            },
+            "poster": {
+              "type": "string",
+              "maxLength": 160,
+              "format": "picture",
+              "nullable": true
+            }
+          }
+        }
+      },
+      "rows": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "a": {
+              "type": "object",
+              "required": [
+                "id",
+                "title",
+                "poster",
+                "line"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "poster": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "format": "picture",
+                  "nullable": true
+                },
+                "line": {
+                  "type": "string",
+                  "maxLength": 24
+                }
+              },
+              "nullable": true
+            },
+            "b": {
+              "type": "object",
+              "required": [
+                "id",
+                "title",
+                "poster",
+                "line"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "poster": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "format": "picture",
+                  "nullable": true
+                },
+                "line": {
+                  "type": "string",
+                  "maxLength": 24
+                }
+              },
+              "nullable": true
+            },
+            "c": {
+              "type": "object",
+              "required": [
+                "id",
+                "title",
+                "poster",
+                "line"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "poster": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "format": "picture",
+                  "nullable": true
+                },
+                "line": {
+                  "type": "string",
+                  "maxLength": 24
+                }
+              },
+              "nullable": true
+            },
+            "d": {
+              "type": "object",
+              "required": [
+                "id",
+                "title",
+                "poster",
+                "line"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "poster": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "format": "picture",
+                  "nullable": true
+                },
+                "line": {
+                  "type": "string",
+                  "maxLength": 24
+                }
+              },
+              "nullable": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "actions": {}
+}

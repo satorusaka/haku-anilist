@@ -1,0 +1,172 @@
+{
+  "formatVersion": 1,
+  "id": "satorusaka.anilist",
+  "title": "AniList (unofficial)",
+  "description": "What airs next, what to watch tonight, and your anime and manga lists.",
+  "icon": "live_tv",
+  "repository": "satorusaka/haku-anilist",
+  "version": "1.0.0",
+  "compatibility": {
+    "serverMajor": 1,
+    "haku": "0.2.1"
+  },
+  "sdk": "0.7.0",
+  "iconFile": {
+    "path": "release/icon.png",
+    "sha256": "d5f290c089936d74ed3e04312d6a59bcfd5f815ebac7781de538f2b1e58f97fd"
+  },
+  "widgets": [
+    {
+      "path": "release/satorusaka.anilist.activity.widget.json",
+      "sha256": "25c28b2289379c5a562fed6d3f6a772dbb3a6c0d52d4486f7ef912b86bf090c3"
+    },
+    {
+      "path": "release/satorusaka.anilist.birthdays.widget.json",
+      "sha256": "64e3bd884fadcfd6bfc8e637c11876ff96f7b631a79e2588dedf38ca105fb493"
+    },
+    {
+      "path": "release/satorusaka.anilist.friends.widget.json",
+      "sha256": "a70cadb1fc3ee6b322a18fee485d5cb0874bd0738cab15a64c798e44bb908ef6"
+    },
+    {
+      "path": "release/satorusaka.anilist.next.widget.json",
+      "sha256": "ffb00b899448861813c3441f66f9dfd469934a1769bea7826e2b40c127f1ceba"
+    },
+    {
+      "path": "release/satorusaka.anilist.pick.widget.json",
+      "sha256": "37f9fae3f51043e458671c965e9af799c531cb20d4e397e6a645ff311d27ce98"
+    },
+    {
+      "path": "release/satorusaka.anilist.progress.widget.json",
+      "sha256": "d84bdbb89ac7b99b389116c4ab7144173c12c30e3e3df216dad0f681c37e3ef8"
+    },
+    {
+      "path": "release/satorusaka.anilist.schedule.widget.json",
+      "sha256": "f1e6d8d0a5f0e078ecdcde6afef9bb6260624e51f89446f7f3060881049d2927"
+    },
+    {
+      "path": "release/satorusaka.anilist.shelf.widget.json",
+      "sha256": "95044ae55158b7d057b28354a63b459c248138d9ad65b5185dddbdd67acdda84"
+    },
+    {
+      "path": "release/satorusaka.anilist.soon.widget.json",
+      "sha256": "80be1e1c7a00284fb5a7aa1a6cb934c34285e5bcc007d65d095a8fc242a0de21"
+    },
+    {
+      "path": "release/satorusaka.anilist.stats.widget.json",
+      "sha256": "0c06ac401b642cf1354f8890cf5adf1b04cef724c9e34989a063a541d683a7e8"
+    },
+    {
+      "path": "release/satorusaka.anilist.titles.widget.json",
+      "sha256": "291491e8fd920b642f870c9180c95d27702c75c14642aa1b83c0b21d69540554"
+    },
+    {
+      "path": "release/satorusaka.anilist.updates.widget.json",
+      "sha256": "e4a1ce7081182c246912c2951d7d1257db98627daf3ea0f2b977b87739001c86"
+    }
+  ],
+  "capabilities": [
+    {
+      "path": "release/satorusaka.anilist.activity.v1.capability.json",
+      "sha256": "690d10bc489597a5f126569efa52c40f8e37906ac748297581f54336e2fac97d"
+    },
+    {
+      "path": "release/satorusaka.anilist.birthdays.v1.capability.json",
+      "sha256": "c6765be638caa7c275aa9c63e60c42ab6ab1167bfd40ddaa122479d0187e8054"
+    },
+    {
+      "path": "release/satorusaka.anilist.friends.v1.capability.json",
+      "sha256": "e5a5a9c51c19f526cf343845a2c0967f7759314e5eaba4fc3e9e8bab30433c4c"
+    },
+    {
+      "path": "release/satorusaka.anilist.next.v1.capability.json",
+      "sha256": "524601abfeb9d44b2ad8985888b8ac767bef605a639896016528ece2e82e0579"
+    },
+    {
+      "path": "release/satorusaka.anilist.pick.v1.capability.json",
+      "sha256": "945f4331c904e55faedc112462750ff848699b7d78dadd761b409286df82155b"
+    },
+    {
+      "path": "release/satorusaka.anilist.progress.v1.capability.json",
+      "sha256": "5d871d49e9dc95a8c8b779ea4bb4a09850ed238f49acea7ba5ba59037c2f7f8b"
+    },
+    {
+      "path": "release/satorusaka.anilist.schedule.v1.capability.json",
+      "sha256": "1da904965bf1f40acde378c95e0d0094cf1d60041dba42824ed294f97b67c2c6"
+    },
+    {
+      "path": "release/satorusaka.anilist.shelf.v1.capability.json",
+      "sha256": "b6615f123871678586386034dbf270ff5245b07a98ac70b42872516456d212a2"
+    },
+    {
+      "path": "release/satorusaka.anilist.soon.v1.capability.json",
+      "sha256": "d16895bc838023072baf956cdadc99acd5ec8e05a2081aee2c2b8986c3990b57"
+    },
+    {
+      "path": "release/satorusaka.anilist.stats.v1.capability.json",
+      "sha256": "f16a3ef8dbf402fed7cc8d960d527e610f2114ae862e54cd904fd158da38f65d"
+    },
+    {
+      "path": "release/satorusaka.anilist.titles.v1.capability.json",
+      "sha256": "f1b4a01aa190fb8fea0955f427f4b407f0a117eb19e1407643c56cd14bc50235"
+    },
+    {
+      "path": "release/satorusaka.anilist.updates.v1.capability.json",
+      "sha256": "a74315748ed4eeab530e8c86c6803319374eb5fcbe039a8446896365d4ac31e4"
+    }
+  ],
+  "connection": {
+    "settings": [
+      {
+        "key": "username",
+        "label": "AniList username",
+        "maxLength": 40
+      },
+      {
+        "key": "token",
+        "label": "Access token",
+        "secret": true,
+        "required": false,
+        "maxLength": 4096,
+        "help": "For private lists, Friends, Updates and the buttons. It lasts a year."
+      }
+    ],
+    "apiKey": {
+      "setting": "token",
+      "create": {
+        "url": "https://anilist.co/api/v2/oauth/authorize?client_id=61704&response_type=token"
+      }
+    }
+  },
+  "runtime": {
+    "module": {
+      "path": "release/runtime.js",
+      "sha256": "044bd079f63408cbf71780e9543aeef20e9e8216e6eb9d94cf22a7c9a7fcb2c3"
+    },
+    "refreshSeconds": 60,
+    "actions": true,
+    "calendar": true,
+    "photos": {
+      "picks": [
+        "watching",
+        "planning",
+        "favourites"
+      ]
+    },
+    "network": [
+      {
+        "host": "graphql.anilist.co",
+        "purpose": "Reads your lists, and changes them when you tap a button"
+      },
+      {
+        "host": "s4.anilist.co",
+        "purpose": "Covers, banners and faces"
+      }
+    ],
+    "sendTo": {
+      "token": [
+        "graphql.anilist.co"
+      ]
+    }
+  }
+}
