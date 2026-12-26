@@ -22,7 +22,7 @@ export default defineExtension({
     { key: 'username', label: 'AniList username', maxLength: 40 },
     { key: 'token', label: 'Access token', secret: true, required: false, maxLength: 4096, help: 'For private lists, Friends, Updates and the buttons. It lasts a year.' },
   ],
-  apiKey: { setting: 'token', create: { url: 'https://anilist.co/settings/developer' } },
+  apiKey: { setting: 'token', create: { url: 'https://anilist.co/api/v2/oauth/authorize?client_id=61704&response_type=token' } },
   runtime: {
     module: 'src/module.ts',
     refreshSeconds: 60,

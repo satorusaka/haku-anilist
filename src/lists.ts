@@ -1,6 +1,6 @@
 // The person's own lists: what they are in the middle of, what to start tonight, and any list they choose.
-import { artwork, button, fitList, choiceSetting, icon, input, level, listSetting, pager, paint, presets, preview, repeatList, setting, text, textSetting, toggleSetting, when } from 'haku-sdk/widgets'
-import type { WidgetNode } from 'haku-sdk/widgets'
+import { artwork, bleed, button, choiceSetting, fitList, frame, icon, image, input, level, listSetting, modify, pager, paint, presets, preview, repeatList, setting, stack, text, textSetting, toggleSetting, when } from 'haku-sdk/widgets'
+import type { WidgetNode, WidgetRef } from 'haku-sdk/widgets'
 import { most, pick as pickCapability, progress as progressCapability, titles as titlesCapability } from './capabilities.ts'
 import { airingStates, formats, genres, listStatuses, types } from './choices.ts'
 import { apart, bar, brand, caption, column, count, cover, covers, firm, is, line, lines, make, name, pages, poster, quiet, row, scrolling, some, spread, titled, unless, wide } from './parts.ts'
@@ -45,14 +45,21 @@ const planned = unless('bookmark', 'Nothing planned', k('count')), found = some(
 const another = (shape: 'round' | 'pill') => button(undefined, pick.action('again'), { label: 'Another', icon: 'shuffle', shape, size: 'small', ...shape === 'round' ? { show: 'icon' as const } : {} })
 const start = (item: Item) => when(button(undefined, pick.action('start'), { label: 'Start', args: { id: item.id! }, shape: 'pill', size: 'small', look: 'accent', style: () => line(4, icon('play_arrow', undefined, 14), text('Start', 'body', { size: 12, weight: 'medium', lines: 1 })) }),
   is(setting(pickSettings, 'control'), true), is(item.ready!, true))
-const chosen = (tile: (item: Item) => WidgetNode) => planned(fitList(k('items'), { limit: 1, key: item => item.id!, overflow: 'page', row: item => column(0, tile(item)) }))
+/** A cover as high as the tile, flush with its left side. */
+const sleeve = (source: WidgetRef) => modify(image(source, level(icon('movie', undefined, 22), 'tertiary')), frame({ width: 92, height: 'fill' }), bleed('leading'), bleed('vertical'))
+const choices = (item: Item) => line(10, start(item), another('pill'))
+/** The words and buttons, as a list of one. A list's row is only as high as it is told, so `height` is what places them in the tile. */
+const only = (height: number, body: (item: Item) => WidgetNode) => fitList(k('items'), { limit: 1, key: item => item.id!, overflow: 'page', row: item => modify(body(item), frame({ width: 'fill', height })) })
+const tonight = quiet('AniList · Tonight', 12, 'secondary')
 
 export const pickWidget = preview(make('pick', 'Pick for tonight', [pick], {
   '2x2': artwork(planned(spread(4, apart(6, caption('casino'), another('round')), lines(1, name(k('title'), 15), quiet(k('detail'), 11, 'secondary')))), { image: k('still'), fill: 'image', when: [found] }),
-  '4x2': chosen(item => line(14, poster(item.poster!, 105, 8), wide(lines(12, lines(3, quiet('AniList · Tonight', 12, 'secondary'), name(item.title!, 17), quiet(item.detail!)), line(10, start(item), another('pill')))))),
-  '4x4': chosen(item => spread(10, line(14, poster(item.poster!, 138, 8), wide(lines(4, quiet('AniList · Tonight', 12, 'secondary'), name(item.title!, 20, 2), quiet(item.detail!, 12),
-    when(line(4, paint(icon('star', undefined, 14), 'warn'), quiet(item.score!, 12, 'secondary')), { field: item.score!, equals: '', not: true })))),
-    level(text(item.about!, 'body', { size: 12, lines: 4 }), 'secondary'), line(10, start(item), another('pill')))),
+  // The cover reaches the tile's edges, which a list's rows can't, so it is drawn beside the list.
+  '4x2': planned(stack({ axis: 'horizontal', align: 'stretch', gap: 14, fill: true }, sleeve(k('poster')), wide(only(108, item =>
+    stack({ axis: 'vertical', align: 'stretch', justify: 'center', gap: 12, fill: true }, lines(3, tonight, name(k('title'), 17, 2), quiet(k('detail'))), choices(item)))))),
+  '4x4': planned(only(262, item => spread(10, line(14, poster(k('poster'), 162, 8), wide(lines(4, tonight, name(k('title'), 20, 3), quiet(k('detail'), 12),
+    when(line(4, paint(icon('star', undefined, 14), 'warn'), quiet(k('score'), 12, 'secondary')), { field: k('score'), equals: '', not: true })))),
+    level(text(k('about'), 'body', { size: 12, lines: 4 }), 'secondary'), choices(item)))),
 }, pickSettings), { at: sample.at, zone: sample.zone, reports: { pick: sample.pick }, settings: { control: true } })
 
 const every = <T extends readonly { value: string }[]>(options: T) => options.map(({ value }) => value)

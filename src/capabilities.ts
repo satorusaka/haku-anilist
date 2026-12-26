@@ -32,9 +32,9 @@ export const progress = define('progress', {
 }, { watched: { args: object({ mark: words(24) }) } })
 
 export const pick = define('pick', {
-  count: number, title: words(), detail: words(), still: picture,
+  count: number, title: words(), detail: words(), about: words(320), score: words(8), still: picture, poster: picture,
   /** The one title, as a list, because only a button on a list's row can name what it was drawn for. */
-  items: list(1, object({ id, title: words(), detail: words(), about: words(320), score: words(8), ready: flag, poster: picture })),
+  items: list(1, object({ id, ready: flag })),
 }, { start: { args: object({ id }) }, again: { args: object({}) } })
 
 const cover = { id, title: words(), poster: picture, line: words(24) }

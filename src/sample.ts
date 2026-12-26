@@ -22,10 +22,8 @@ export const progress = {
 
 const tonight = { title: moss, detail: 'TV · 13 episodes · Slice of Life' }
 export const pick = {
-  count: 14, ...tonight, still: null, items: [{
-    id: '1', ...tonight, score: '84%', ready: true, poster: null,
-    about: 'A botanist moves into a greenhouse nobody has opened in forty years, and finds that something in it has been keeping careful notes on the neighbours.',
-  }],
+  count: 14, ...tonight, score: '84%', still: null, poster: null, items: [{ id: '1', ready: true }],
+  about: 'A botanist moves into a greenhouse nobody has opened in forty years, and finds that something in it has been keeping careful notes on the neighbours.',
 }
 
 const cover = ([title, line]: readonly [string, string], index: number) => ({ id: String(index), title, line, poster: null })

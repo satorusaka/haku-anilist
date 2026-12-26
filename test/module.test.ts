@@ -164,8 +164,8 @@ test('says so on the row when AniList doesn’t save', async () => {
 test('picks a planned title that is out, and starts it', async () => {
   await using module = await start({ token: 'made-up-token' })
   await module.catalog()
-  const { count, title, detail, items: [item] } = await read(module, 'me', 'pick')
-  assert.deepEqual([count, title, detail, item.about, item.score], [1, 'Night Ferry', 'Movie · Mystery', 'A ferry that never lands.', '91%'])
+  const { count, title, detail, about, score } = await read(module, 'me', 'pick')
+  assert.deepEqual([count, title, detail, about, score], [1, 'Night Ferry', 'Movie · Mystery', 'A ferry that never lands.', '91%'])
   assert.equal((await report(module, 'me', 'pick', { type: 'anime', kind: 'series' })).count, 0)
   assert.equal(await module.invoke({ key: 'me', capability: name('pick'), action: 'start', args: { id: '4' } }), 'accepted')
   assert.deepEqual(saves(module), [{ mediaId: 4, status: 'CURRENT', startedAt: { year: 2026, month: 12, day: 26 } }])

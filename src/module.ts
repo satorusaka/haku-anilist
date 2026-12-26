@@ -125,13 +125,13 @@ async function pickReport(ctx: Context, who: Person, given: Given = {}) {
   const planned = (await anilist.current(ctx, type)).filter(({ status, media }) => status === 'PLANNING' && media.status !== 'NOT_YET_RELEASED' && (given.kind !== 'movie' || media.format === 'MOVIE') && (given.kind !== 'series' || media.format !== 'MOVIE'))
     .sort((a, b) => scatter(a.media.id, seed) - scatter(b.media.id, seed))
   const media = planned[turn % (planned.length || 1)]?.media
-  if (!media) return { count: 0, title: '', detail: '', still: null, items: [] }
+  if (!media) return { count: 0, title: '', detail: '', about: '', score: '', still: null, poster: null, items: [] }
   const total = all(media)
   const about = await anilist.about(ctx, media.id).catch(() => '')
   const title = anilist.titleOf(media.title, who), detail = dots(formatOf(media), total && total > 1 && plural(total, type === 'ANIME' ? 'episode' : 'chapter'), media.genres[0]), { still, poster } = pictures(media)
   return {
-    count: planned.length, title, detail, still,
-    items: [{ id: String(media.id), title, detail, about: short(about, 320), score: media.averageScore ? `${media.averageScore}%` : '', ready: signedIn, poster }],
+    count: planned.length, title, detail, about: short(about, 320), score: media.averageScore ? `${media.averageScore}%` : '', still, poster,
+    items: [{ id: String(media.id), ready: signedIn }],
   }
 }
 

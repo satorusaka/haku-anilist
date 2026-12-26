@@ -338,9 +338,12 @@ var __module = (() => {
     count: number,
     title: words(),
     detail: words(),
+    about: words(320),
+    score: words(8),
     still: picture,
+    poster: picture,
     /** The one title, as a list, because only a button on a list's row can name what it was drawn for. */
-    items: list(1, object({ id, title: words(), detail: words(), about: words(320), score: words(8), ready: flag, poster: picture }))
+    items: list(1, object({ id, ready: flag }))
   }, { start: { args: object({ id }) }, again: { args: object({}) } });
   var cover = { id, title: words(), poster: picture, line: words(24) };
   var shelf = define("shelf", { label: words(24), count: number, title: words(), detail: words(), still: picture, items: list(columns.length, object(cover)), rows: rows(cover) });
@@ -525,7 +528,7 @@ var __module = (() => {
     const type = given.type === "manga" ? "MANGA" : "ANIME", signedIn2 = signedIn(ctx), seed = today(ctx);
     const planned = (await current(ctx, type)).filter(({ status, media: media3 }) => status === "PLANNING" && media3.status !== "NOT_YET_RELEASED" && (given.kind !== "movie" || media3.format === "MOVIE") && (given.kind !== "series" || media3.format !== "MOVIE")).sort((a, b) => scatter(a.media.id, seed) - scatter(b.media.id, seed));
     const media2 = planned[turn % (planned.length || 1)]?.media;
-    if (!media2) return { count: 0, title: "", detail: "", still: null, items: [] };
+    if (!media2) return { count: 0, title: "", detail: "", about: "", score: "", still: null, poster: null, items: [] };
     const total = all(media2);
     const about2 = await about(ctx, media2.id).catch(() => "");
     const title = titleOf(media2.title, who), detail = dots(formatOf(media2), total && total > 1 && plural(total, type === "ANIME" ? "episode" : "chapter"), media2.genres[0]), { still, poster } = pictures(media2);
@@ -533,8 +536,11 @@ var __module = (() => {
       count: planned.length,
       title,
       detail,
+      about: short(about2, 320),
+      score: media2.averageScore ? `${media2.averageScore}%` : "",
       still,
-      items: [{ id: String(media2.id), title, detail, about: short(about2, 320), score: media2.averageScore ? `${media2.averageScore}%` : "", ready: signedIn2, poster }]
+      poster,
+      items: [{ id: String(media2.id), ready: signedIn2 }]
     };
   }
   var inRows = (covers) => Array.from({ length: Math.ceil(Math.min(covers.length, most.covers) / columns.length) }, (_, row) => ({

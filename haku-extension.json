@@ -34,7 +34,7 @@
     },
     {
       "path": "release/satorusaka.anilist.pick.widget.json",
-      "sha256": "ba5a36beefd77cf2f75cb3113d0d53fab1fc7e77054f8033729fe095d0a97e89"
+      "sha256": "ba57f0328ca58fced3052f14a0569989632fceea6b4630cdef5df4efb91a9846"
     },
     {
       "path": "release/satorusaka.anilist.progress.widget.json",
@@ -84,7 +84,7 @@
     },
     {
       "path": "release/satorusaka.anilist.pick.v1.capability.json",
-      "sha256": "34010c8d28df3f19ac027e3eb582034df5600470c82d42bef4a98c744018aaa4"
+      "sha256": "945f4331c904e55faedc112462750ff848699b7d78dadd761b409286df82155b"
     },
     {
       "path": "release/satorusaka.anilist.progress.v1.capability.json",
@@ -134,14 +134,14 @@
     "apiKey": {
       "setting": "token",
       "create": {
-        "url": "https://anilist.co/settings/developer"
+        "url": "https://anilist.co/api/v2/oauth/authorize?client_id=61704&response_type=token"
       }
     }
   },
   "runtime": {
     "module": {
       "path": "release/runtime.js",
-      "sha256": "f9e4422e3519a6f71fdf79779e1345ebf1d1a62cd6e81bc9a6caa594498287b9"
+      "sha256": "c8ded72e4a79d616e6db600d020fbe8601887cb14158cb1eb559f42e5599673a"
     },
     "refreshSeconds": 60,
     "actions": true,
