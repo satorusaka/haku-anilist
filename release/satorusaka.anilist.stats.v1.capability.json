@@ -1,0 +1,64 @@
+{
+  "name": "satorusaka.anilist.stats.v1",
+  "report": {
+    "type": "object",
+    "required": [
+      "days",
+      "titles",
+      "episodes",
+      "score",
+      "chapters",
+      "volumes",
+      "series",
+      "genres"
+    ],
+    "properties": {
+      "days": {
+        "type": "number"
+      },
+      "titles": {
+        "type": "number"
+      },
+      "episodes": {
+        "type": "number"
+      },
+      "score": {
+        "type": "number"
+      },
+      "chapters": {
+        "type": "number"
+      },
+      "volumes": {
+        "type": "number"
+      },
+      "series": {
+        "type": "number"
+      },
+      "genres": {
+        "type": "array",
+        "maxItems": 4,
+        "items": {
+          "type": "object",
+          "required": [
+            "name",
+            "count",
+            "share"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 24
+            },
+            "count": {
+              "type": "number"
+            },
+            "share": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "actions": {}
+}

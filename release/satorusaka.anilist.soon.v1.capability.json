@@ -1,0 +1,54 @@
+{
+  "name": "satorusaka.anilist.soon.v1",
+  "report": {
+    "type": "object",
+    "required": [
+      "count",
+      "items"
+    ],
+    "properties": {
+      "count": {
+        "type": "number"
+      },
+      "items": {
+        "type": "array",
+        "maxItems": 20,
+        "items": {
+          "type": "object",
+          "required": [
+            "title",
+            "detail",
+            "amount",
+            "unit",
+            "poster"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "detail": {
+              "type": "string",
+              "maxLength": 48
+            },
+            "amount": {
+              "type": "string",
+              "maxLength": 8
+            },
+            "unit": {
+              "type": "string",
+              "maxLength": 8
+            },
+            "poster": {
+              "type": "string",
+              "maxLength": 160,
+              "format": "picture",
+              "nullable": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "actions": {}
+}

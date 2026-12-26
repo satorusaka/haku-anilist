@@ -1,0 +1,95 @@
+{
+  "name": "satorusaka.anilist.friends.v1",
+  "report": {
+    "type": "object",
+    "required": [
+      "count",
+      "person",
+      "title",
+      "did",
+      "face",
+      "still",
+      "items"
+    ],
+    "properties": {
+      "count": {
+        "type": "number"
+      },
+      "person": {
+        "type": "string",
+        "maxLength": 32
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "did": {
+        "type": "string",
+        "maxLength": 48
+      },
+      "face": {
+        "type": "string",
+        "maxLength": 160,
+        "format": "picture",
+        "nullable": true
+      },
+      "still": {
+        "type": "string",
+        "maxLength": 160,
+        "format": "picture",
+        "nullable": true
+      },
+      "items": {
+        "type": "array",
+        "maxItems": 20,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "person",
+            "did",
+            "title",
+            "at",
+            "face",
+            "poster"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 24
+            },
+            "person": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "did": {
+              "type": "string",
+              "maxLength": 48
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "at": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "face": {
+              "type": "string",
+              "maxLength": 160,
+              "format": "picture",
+              "nullable": true
+            },
+            "poster": {
+              "type": "string",
+              "maxLength": 160,
+              "format": "picture",
+              "nullable": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "actions": {}
+}

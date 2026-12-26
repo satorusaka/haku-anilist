@@ -1,0 +1,86 @@
+{
+  "name": "satorusaka.anilist.progress.v1",
+  "report": {
+    "type": "object",
+    "required": [
+      "count",
+      "behind",
+      "items"
+    ],
+    "properties": {
+      "count": {
+        "type": "number"
+      },
+      "behind": {
+        "type": "number"
+      },
+      "items": {
+        "type": "array",
+        "maxItems": 40,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "note",
+            "next",
+            "mark",
+            "ready",
+            "percent",
+            "poster"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 24
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 48
+            },
+            "next": {
+              "type": "string",
+              "maxLength": 8
+            },
+            "mark": {
+              "type": "string",
+              "maxLength": 24
+            },
+            "ready": {
+              "type": "boolean"
+            },
+            "percent": {
+              "type": "number"
+            },
+            "poster": {
+              "type": "string",
+              "maxLength": 160,
+              "format": "picture",
+              "nullable": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "actions": {
+    "watched": {
+      "args": {
+        "type": "object",
+        "required": [
+          "mark"
+        ],
+        "properties": {
+          "mark": {
+            "type": "string",
+            "maxLength": 24
+          }
+        }
+      }
+    }
+  }
+}
