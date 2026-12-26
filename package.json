@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@types/node": "22.20.1",
-    "haku-sdk": "file:../Haku/packages/sdk/dist/haku-sdk-0.6.0.tgz",
+    "haku-sdk": "0.7.0",
     "typescript": "5.9.3"
   }
 }
