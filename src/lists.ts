@@ -47,19 +47,19 @@ const start = (item: Item) => when(button(undefined, pick.action('start'), { lab
   is(setting(pickSettings, 'control'), true), is(item.ready!, true))
 /** A cover as high as the tile, flush with its left side. */
 const sleeve = (source: WidgetRef) => modify(image(source, level(icon('movie', undefined, 22), 'tertiary')), frame({ width: 92, height: 'fill' }), bleed('leading'), bleed('vertical'))
-const choices = (item: Item) => line(10, start(item), another('pill'))
-/** The words and buttons, as a list of one. A list's row is only as high as it is told, so `height` is what places them in the tile. */
-const only = (height: number, body: (item: Item) => WidgetNode) => fitList(k('items'), { limit: 1, key: item => item.id!, overflow: 'page', row: item => modify(body(item), frame({ width: 'fill', height })) })
+/**
+ * The buttons, in a list of one. A list takes all the room it is offered, so a stack as high as the buttons holds it,
+ * and the words around it can place it in the tile.
+ */
+const choices = modify(lines(0, fitList(k('items'), { limit: 1, key: item => item.id!, overflow: 'page', row: item => modify(line(10, start(item), another('pill')), frame({ width: 'fill', height: 26 })) })), frame({ width: 'fill', height: 26 }))
 const tonight = quiet('AniList · Tonight', 12, 'secondary')
 
 export const pickWidget = preview(make('pick', 'Pick for tonight', [pick], {
   '2x2': artwork(planned(spread(4, apart(6, caption('casino'), another('round')), lines(1, name(k('title'), 15), quiet(k('detail'), 11, 'secondary')))), { image: k('still'), fill: 'image', when: [found] }),
-  // The cover reaches the tile's edges, which a list's rows can't, so it is drawn beside the list.
-  '4x2': planned(stack({ axis: 'horizontal', align: 'stretch', gap: 14, fill: true }, sleeve(k('poster')), wide(only(108, item =>
-    stack({ axis: 'vertical', align: 'stretch', justify: 'center', gap: 12, fill: true }, lines(3, tonight, name(k('title'), 17, 2), quiet(k('detail'))), choices(item)))))),
-  '4x4': planned(only(262, item => spread(10, line(14, poster(k('poster'), 162, 8), wide(lines(4, tonight, name(k('title'), 20, 3), quiet(k('detail'), 12),
+  '4x2': planned(stack({ axis: 'horizontal', align: 'stretch', gap: 14, fill: true }, sleeve(k('poster')), wide(spread(8, lines(3, tonight, name(k('title'), 17, 2), quiet(k('detail'))), choices)))),
+  '4x4': planned(spread(10, line(14, poster(k('poster'), 162, 8), wide(lines(4, tonight, name(k('title'), 20, 3), quiet(k('detail'), 12),
     when(line(4, paint(icon('star', undefined, 14), 'warn'), quiet(k('score'), 12, 'secondary')), { field: k('score'), equals: '', not: true })))),
-    level(text(k('about'), 'body', { size: 12, lines: 4 }), 'secondary'), choices(item)))),
+    level(text(k('about'), 'body', { size: 12, lines: 4 }), 'secondary'), choices)),
 }, pickSettings), { at: sample.at, zone: sample.zone, reports: { pick: sample.pick }, settings: { control: true } })
 
 const every = <T extends readonly { value: string }[]>(options: T) => options.map(({ value }) => value)
