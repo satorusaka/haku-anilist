@@ -51,7 +51,7 @@ const sleeve = (source: WidgetRef) => modify(image(source, level(icon('movie', u
  * The buttons, in a list of one. A list takes all the room it is offered, so a stack as high as the buttons holds it,
  * and the words around it can place it in the tile.
  */
-const choices = modify(lines(0, fitList(k('items'), { limit: 1, key: item => item.id!, overflow: 'page', row: item => modify(line(10, start(item), another('pill')), frame({ width: 'fill', height: 26 })) })), frame({ width: 'fill', height: 26 }))
+const choices = modify(lines(0, fitList(k('items'), { limit: 1, key: item => item.id!, overflow: 'page', row: item => modify(line(10, start(item), another('pill')), frame({ width: 'fill', height: 26 })) })), frame({ width: 'fill', height: 30 }))
 const tonight = quiet('AniList · Tonight', 12, 'secondary')
 
 export const pickWidget = preview(make('pick', 'Pick for tonight', [pick], {
