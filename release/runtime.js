@@ -91,9 +91,12 @@ var __module = (() => {
   };
   var refusals = /* @__PURE__ */ new WeakSet();
   var isRefusal = (error) => typeof error === "object" && error !== null && refusals.has(error);
-  var waitUntil = 0;
+  var Busy = class extends Error {
+  };
+  var waitUntil;
   async function ask(ctx, query, variables = {}) {
-    if (ctx.now() < waitUntil) throw new Error("AniList asked Haku to wait before asking again.");
+    waitUntil ??= await ctx.store.get("waitUntil") ?? 0;
+    if (ctx.now() < waitUntil) throw new Busy("AniList asked Haku to wait before asking again.");
     const response = await ctx.fetch(url, {
       method: "POST",
       body: JSON.stringify({ query, variables }),
@@ -101,7 +104,8 @@ var __module = (() => {
     });
     if (response.status === 429) {
       waitUntil = ctx.now() + (Number(response.headers["retry-after"]) || 60) * second;
-      throw new Error("AniList gets too many requests from here. Haku asks again in a minute.");
+      await ctx.store.set("waitUntil", waitUntil);
+      throw new Busy("AniList gets too many requests from here. Haku asks again in a minute.");
     }
     const answer = await response.json().catch(() => void 0);
     const problem = answer?.errors?.[0]?.message;
@@ -436,6 +440,7 @@ var __module = (() => {
   var pictures = (media2) => ({ poster: picture2(media2.coverImage.large), still: picture2(media2.bannerImage) ?? picture2(media2.coverImage.large) });
   var dots = (...parts) => parts.filter(Boolean).join(" \xB7 ");
   var problems = /* @__PURE__ */ new Map();
+  var started = false;
   var turn = 0;
   var watching = (entries) => entries.filter(({ status }) => status === "CURRENT" || status === "REPEATING");
   function out({ type, status, episodes, chapters, nextAiringEpisode }) {
@@ -798,7 +803,10 @@ var __module = (() => {
   }
   var { catalog, refresh, report, invoke, calendar, browse, resolve } = defineRuntimeModule({
     async catalog(ctx) {
-      const who = await person(ctx), label = who.name;
+      const label = await person(ctx).then(({ name: name2 }) => name2, (error) => {
+        if (error instanceof Busy) return ctx.settings.username.trim().replace(/^@/, "");
+        throw error;
+      });
       const parts = (of) => sensors.filter((sensor) => sensor.of === of).map(({ key, label: label2, icon }, order) => ({ key: `${of}/${key}`, label: label2, icon, order, partOf: of, capabilities: ["sensor.number.v1"] }));
       return [
         { key: "me", label, icon: "person", order: 0, default: true, capabilities: [...["next", "schedule", "progress", "pick", "titles"].map(name), "calendar.events.v1"] },
@@ -812,7 +820,11 @@ var __module = (() => {
         { key: "birthdays", label: "AniList", icon: "cake", order: 6, capabilities: [name("birthdays")] }
       ];
     },
-    async refresh(ctx, keys) {
+    async refresh(ctx, all2) {
+      const first = !started && all2.length > 1 ? all2.filter((key) => key.split("/")[0] === "me") : [];
+      started = true;
+      const keys = first.length ? first : all2;
+      if (keys.length < all2.length) await ctx.resources.reload();
       const found = [];
       let failure;
       for (const key of keys) await load(ctx, key).then((reports) => {

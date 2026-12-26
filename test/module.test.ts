@@ -255,6 +255,27 @@ test('waits as long as AniList says, and keeps the last lists meanwhile', async 
   assert.equal(module.asked.length, before + 1)
 })
 
+test('starts while AniList is busy, and fills in once it answers', async () => {
+  let busy = true
+  await using module = await start({ token: 'made-up-token', answer: () => busy ? refused(429, 'Too Many Requests.', { 'retry-after': '60' }) : undefined })
+  await module.catalog()
+  assert.ok(module.resources.some(({ key }) => key === 'social'))
+  await fails(module.refresh(['me']), /wait/)
+  assert.equal(module.asked.length, 1)
+  busy = false
+  module.advance(61_000)
+  assert.equal((await read(module, 'me', 'next')).title, 'Kestrel')
+})
+
+test('asks little when it starts, and reads the rest when Haku asks again', async () => {
+  await using module = await start({ token: 'made-up-token' })
+  await module.catalog()
+  const keys = (found: { key: string }[]) => new Set(found.map(({ key }) => key.split('/')[0]))
+  assert.deepEqual(keys(await module.refresh()), new Set(['me']))
+  assert.ok(module.asked.length <= 5, `${module.asked.length} requests`)
+  assert.deepEqual(keys(await module.refresh()), new Set(['me', 'soon', 'profile', 'social', 'popular', 'discover', 'birthdays']))
+})
+
 test('says who it can’t find, which profile is private and when a token has ended', async () => {
   await using nobody = await start({ answer: () => refused(404, 'Not Found.') })
   await fails(nobody.catalog(), /nobody called robin/)

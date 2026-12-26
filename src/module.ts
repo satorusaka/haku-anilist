@@ -31,6 +31,8 @@ const dots = (...parts: (string | false | 0 | null | undefined)[]) => parts.filt
 
 /** What someone tapped that AniList refused, by title, for as long as it says so. */
 const problems = new Map<number, number>()
+/** Whether this copy of the module has read anything yet. */
+let started = false
 /** How often someone asked for another title today. */
 let turn = 0
 
@@ -345,7 +347,8 @@ async function album(ctx: Context, kind: string): Promise<Media[]> {
 
 export const { catalog, refresh, report, invoke, calendar, browse, resolve } = defineRuntimeModule<Settings>({
   async catalog(ctx) {
-    const who = await anilist.person(ctx), label = who.name
+    // A busy AniList says nothing about the name or the token, so the connection starts, and fills in once AniList answers.
+    const label = await anilist.person(ctx).then(({ name }) => name, error => { if (error instanceof anilist.Busy) return ctx.settings.username.trim().replace(/^@/, ''); throw error })
     const parts = (of: string): RuntimeResource[] => sensors.filter(sensor => sensor.of === of).map(({ key, label, icon }, order) => ({ key: `${of}/${key}`, label, icon, order, partOf: of, capabilities: ['sensor.number.v1'] }))
     return [
       { key: 'me', label, icon: 'person', order: 0, default: true, capabilities: [...(['next', 'schedule', 'progress', 'pick', 'titles'] as const).map(name), 'calendar.events.v1'] }, ...parts('me'),
@@ -358,7 +361,13 @@ export const { catalog, refresh, report, invoke, calendar, browse, resolve } = d
     ]
   },
 
-  async refresh(ctx, keys) {
+  async refresh(ctx, all) {
+    // Haku starts the module to test a connection, and again to use it. Reading everything both times is more than
+    // AniList takes in a minute, so the first time reads what most widgets show, and Haku asks for the rest soon after.
+    const first = !started && all.length > 1 ? all.filter(key => key.split('/')[0] === 'me') : []
+    started = true
+    const keys = first.length ? first : all
+    if (keys.length < all.length) await ctx.resources.reload()
     const found: RuntimeReport[] = []
     let failure: unknown
     // One after the other: AniList blocks a burst of requests. One that fails leaves the rest as they are.

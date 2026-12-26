@@ -45,18 +45,22 @@ class Missing extends Error {}
 const refusals = new WeakSet<object>()
 export const isRefusal = (error: unknown) => typeof error === 'object' && error !== null && refusals.has(error)
 
-/** AniList blocks whoever keeps asking after it said to wait. */
-let waitUntil = 0
+/** AniList takes 30 requests a minute, and says how long to wait after that. */
+export class Busy extends Error {}
+/** Kept in the store too, because a connection that starts again would otherwise ask at once. */
+let waitUntil: number | undefined
 
 async function ask<T>(ctx: Context, query: string, variables: object = {}): Promise<T> {
-  if (ctx.now() < waitUntil) throw new Error('AniList asked Haku to wait before asking again.')
+  waitUntil ??= await ctx.store.get<number>('waitUntil') ?? 0
+  if (ctx.now() < waitUntil) throw new Busy('AniList asked Haku to wait before asking again.')
   const response = await ctx.fetch(url, {
     method: 'POST', body: JSON.stringify({ query, variables }),
     headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...(ctx.hasSecret('token') ? { Authorization: `Bearer ${ctx.secret('token')}` } : {}) },
   })
   if (response.status === 429) {
     waitUntil = ctx.now() + (Number(response.headers['retry-after']) || 60) * second
-    throw new Error('AniList gets too many requests from here. Haku asks again in a minute.')
+    await ctx.store.set('waitUntil', waitUntil)
+    throw new Busy('AniList gets too many requests from here. Haku asks again in a minute.')
   }
   const answer = await response.json<{ data: T | null; errors?: { message: string }[] }>().catch(() => undefined)
   const problem = answer?.errors?.[0]?.message
