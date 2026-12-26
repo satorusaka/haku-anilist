@@ -9,8 +9,8 @@ const { most: _most, columns: _columns, ...reports } = capabilities
 
 export default defineExtension({
   id: 'satorusaka.anilist',
-  title: 'Haku for AniList',
-  description: 'What airs next, what to watch tonight, and your anime and manga lists. Unofficial.',
+  title: 'AniList (unofficial)',
+  description: 'What airs next, what to watch tonight, and your anime and manga lists.',
   icon: 'live_tv',
   iconFile: 'icon.png',
   repository: 'satorusaka/haku-anilist',

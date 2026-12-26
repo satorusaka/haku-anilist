@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "id": "satorusaka.anilist",
-  "title": "Haku for AniList",
-  "description": "What airs next, what to watch tonight, and your anime and manga lists. Unofficial.",
+  "title": "AniList (unofficial)",
+  "description": "What airs next, what to watch tonight, and your anime and manga lists.",
   "icon": "live_tv",
   "repository": "satorusaka/haku-anilist",
   "version": "1.0.0",

@@ -1,6 +1,6 @@
-# Haku for AniList
+# AniList (unofficial) for Haku
 
-A Haku extension that shows your [AniList](https://anilist.co): what airs next, what to watch tonight, and your anime and manga lists. Unofficial: AniList has no part in it.
+A Haku extension that shows your [AniList](https://anilist.co): what airs next, what to watch tonight, and your anime and manga lists. AniList has no part in it.
 
 ![The widgets](docs/widgets-dark.png)
 
