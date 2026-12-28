@@ -5,7 +5,7 @@
   "description": "What airs next, what to watch tonight, and your anime and manga lists.",
   "icon": "live_tv",
   "repository": "satorusaka/haku-anilist",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibility": {
     "serverMajor": 1,
     "haku": "0.2.1"
@@ -141,7 +141,7 @@
   "runtime": {
     "module": {
       "path": "release/runtime.js",
-      "sha256": "044bd079f63408cbf71780e9543aeef20e9e8216e6eb9d94cf22a7c9a7fcb2c3"
+      "sha256": "553ecac95cba02ab954b82f8b8ae2bed05afc25783868d17dffc5565a69d3281"
     },
     "refreshSeconds": 60,
     "actions": true,
