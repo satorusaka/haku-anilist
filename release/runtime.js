@@ -121,20 +121,25 @@ var __module = (() => {
   }
   var kept = /* @__PURE__ */ new Map();
   var pending = /* @__PURE__ */ new Map();
+  var callMs = 15 * second;
   async function keep(ctx, key, age, load2) {
     const old = kept.get(key);
     if (old && ctx.now() - old.at < age) return old.value;
-    let loading = pending.get(key);
+    const asked = pending.get(key);
+    let loading = asked && ctx.now() - asked.at < callMs ? asked.loading : void 0;
     if (!loading) {
-      loading = load2().then((value) => {
+      const mine = load2().then((value) => {
         kept.set(key, { at: ctx.now(), value });
         return value;
       }, (error) => {
         if (!old || isRefusal(error)) throw error;
         old.at = ctx.now() - age + minute;
         return old.value;
-      }).finally(() => pending.delete(key));
-      pending.set(key, loading);
+      }).finally(() => {
+        if (pending.get(key)?.loading === mine) pending.delete(key);
+      });
+      pending.set(key, { at: ctx.now(), loading: mine });
+      loading = mine;
     }
     return loading;
   }

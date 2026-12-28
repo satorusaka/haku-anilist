@@ -14,7 +14,7 @@ export default defineExtension({
   icon: 'live_tv',
   iconFile: 'icon.png',
   repository: 'satorusaka/haku-anilist',
-  version: '1.0.0',
+  version: '1.0.1',
   haku: '0.2.1',
   widgets: [nextWidget, scheduleWidget, progressWidget, titlesWidget, pickWidget, shelfWidget, soonWidget, statsWidget, activityWidget, friendsWidget, updatesWidget, birthdaysWidget],
   capabilities: Object.values(reports),

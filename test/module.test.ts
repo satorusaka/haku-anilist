@@ -35,13 +35,13 @@ const viewer = {
 }
 
 type Asked = { query: string; variables: Record<string, any>; token?: string }
-type Fake = { token?: string; answer?: (asked: Asked) => Response | undefined; done?: object[]; limits?: object }
+type Fake = { token?: string; answer?: (asked: Asked) => Response | Promise<Response> | undefined; done?: object[]; limits?: object }
 const refused = (status: number, message: string, headers = {}) => Response.json({ data: null, errors: [{ message, status }] }, { status, headers })
 
-async function start({ token, answer, done = [entry(6, 'COMPLETED', 12, finished, { completedAt: { year: 2026, month: 12, day: 1 } })] }: Fake = {}) {
+async function start({ token, answer, limits, done = [entry(6, 'COMPLETED', 12, finished, { completedAt: { year: 2026, month: 12, day: 1 } })] }: Fake = {}) {
   const asked: Asked[] = []
   const module = await startModule({
-    settings: { username: 'robin', ...token ? { token } : {} }, now, timeZone: 'Asia/Singapore',
+    settings: { username: 'robin', ...token ? { token } : {} }, now, timeZone: 'Asia/Singapore', limits,
     respond: request => {
       const one: Asked = { ...JSON.parse(request.body!), token: request.headers.authorization }
       asked.push(one)
@@ -274,6 +274,22 @@ test('asks little when it starts, and reads the rest when Haku asks again', asyn
   assert.deepEqual(keys(await module.refresh()), new Set(['me']))
   assert.ok(module.asked.length <= 5, `${module.asked.length} requests`)
   assert.deepEqual(keys(await module.refresh()), new Set(['me', 'soon', 'profile', 'social', 'popular', 'discover', 'birthdays']))
+})
+
+test('asks again after an answer that came too late for its call', async () => {
+  let slow = false
+  const module = await start({ limits: { wallMs: 1000 }, answer: ({ query }) => {
+    if (!slow || !query.includes('isBirthday')) return undefined
+    slow = false
+    return new Promise(resolve => { setTimeout(() => resolve(Response.json({ data: { Page: { characters: [] } } })), 1300) })
+  } })
+  try {
+    await module.catalog()
+    slow = true
+    await assert.rejects(module.refresh(['birthdays']), /No answer within/)
+    module.advance(60_000)
+    assert.equal((await module.refresh(['birthdays'])).length, 1)
+  } finally { module.stop() }
 })
 
 test('says who it can’t find, which profile is private and when a token has ended', async () => {

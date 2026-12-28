@@ -77,20 +77,24 @@ async function ask<T>(ctx: Context, query: string, variables: object = {}): Prom
 
 type Kept = { at: number; value: unknown }
 const kept = new Map<string, Kept>()
-const pending = new Map<string, Promise<unknown>>()
+const pending = new Map<string, { at: number; loading: Promise<unknown> }>()
+/** The longest a call may take. Haku then ends it and drops the answers still on their way, so what it asked never arrives. */
+const callMs = 15 * second
 
 /** What was asked before, until it is `age` old. When AniList doesn't answer, the old answer does for another minute. */
 async function keep<T>(ctx: Context, key: string, age: number, load: () => Promise<T>): Promise<T> {
   const old = kept.get(key)
   if (old && ctx.now() - old.at < age) return old.value as T
-  let loading = pending.get(key) as Promise<T> | undefined
+  const asked = pending.get(key)
+  let loading = asked && ctx.now() - asked.at < callMs ? asked.loading as Promise<T> : undefined
   if (!loading) {
-    loading = load().then(value => { kept.set(key, { at: ctx.now(), value }); return value }, error => {
+    const mine = load().then(value => { kept.set(key, { at: ctx.now(), value }); return value }, error => {
       if (!old || isRefusal(error)) throw error
       old.at = ctx.now() - age + minute
       return old.value as T
-    }).finally(() => pending.delete(key))
-    pending.set(key, loading)
+    }).finally(() => { if (pending.get(key)?.loading === mine) pending.delete(key) })
+    pending.set(key, { at: ctx.now(), loading: mine })
+    loading = mine
   }
   return loading
 }
