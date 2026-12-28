@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 
 // `haku verify` checks that the release matches the source and that Haku accepts it. These are the promises to the Owner.
-const { widgets, connection, runtime } = JSON.parse(await readFile(new URL('../haku-extension.json', import.meta.url), 'utf8'))
+const { widgets, complications, connection, runtime } = JSON.parse(await readFile(new URL('../haku-extension.json', import.meta.url), 'utf8'))
 
 test('the release has twelve widgets, and only a username is needed', () => {
   assert.equal(widgets.length, 12)
@@ -23,4 +23,8 @@ test('only Keep watching and Pick for tonight have buttons, and those that chang
     assert.equal(release.includes('"action"'), buttons, path)
     if (buttons) assert.equal(JSON.parse(release).settings.control.default, false)
   }
+})
+
+test('the release has one reading for full pages', () => {
+  assert.deepEqual(complications.map(({ path }: { path: string }) => path).sort(), ['next'].map(name => `release/satorusaka.anilist.${name}-reading.complication.json`))
 })

@@ -16,6 +16,8 @@ A Haku extension that shows your [AniList](https://anilist.co): what airs next, 
 
 It also has a calendar of episodes for Haku's calendar widgets, banners for backgrounds, and sensors for episodes behind, airing today, days and episodes watched, and unread updates. Titles are in the language you chose on AniList. Titles for adults are left out.
 
+Full pages can show the next episode, and when it airs.
+
 ## Set it up
 
 In Studio, install the extension from `satorusaka/haku-anilist`, add the integration and enter your AniList username. That is enough while your profile is public.
@@ -26,7 +28,7 @@ The token goes only to `graphql.anilist.co`. Never commit one to this repository
 
 AniList answers 30 requests a minute. The extension keeps your lists for five minutes and finished titles for an hour, so a change made elsewhere takes that long to show.
 
-Needs Haku 0.2.1.
+Needs Haku 0.3.0.
 
 ## Develop
 
@@ -47,6 +49,7 @@ Needs Node 24. `npm install` brings [haku-sdk](https://github.com/satorusaka/Hak
 | `src/module.ts` | The module Haku runs in its sandbox: AniList's answers to reports |
 | `src/capabilities.ts`, `src/choices.ts` | What the module reports, and what widget settings offer |
 | `src/airing.ts`, `src/lists.ts`, `src/discover.ts`, `src/profile.ts` | The widgets; `src/parts.ts` holds what they share |
+| `src/complications.ts` | The small readings for full pages |
 | `release/`, `haku-extension.json` | What Haku installs. Generated: run `npm run build` |
 
 ## Release

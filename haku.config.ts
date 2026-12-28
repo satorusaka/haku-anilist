@@ -1,6 +1,7 @@
 import { defineExtension } from 'haku-sdk/extension'
 import { nextWidget, scheduleWidget } from './src/airing.ts'
 import * as capabilities from './src/capabilities.ts'
+import { complications } from './src/complications.ts'
 import { birthdaysWidget, shelfWidget, soonWidget } from './src/discover.ts'
 import { pickWidget, progressWidget, titlesWidget } from './src/lists.ts'
 import { activityWidget, friendsWidget, statsWidget, updatesWidget } from './src/profile.ts'
@@ -14,9 +15,10 @@ export default defineExtension({
   icon: 'live_tv',
   iconFile: 'icon.png',
   repository: 'satorusaka/haku-anilist',
-  version: '1.0.1',
-  haku: '0.2.1',
+  version: '1.1.0',
+  haku: '0.3.0',
   widgets: [nextWidget, scheduleWidget, progressWidget, titlesWidget, pickWidget, shelfWidget, soonWidget, statsWidget, activityWidget, friendsWidget, updatesWidget, birthdaysWidget],
+  complications,
   capabilities: Object.values(reports),
   settings: [
     { key: 'username', label: 'AniList username', maxLength: 40 },

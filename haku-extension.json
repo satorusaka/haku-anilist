@@ -5,12 +5,12 @@
   "description": "What airs next, what to watch tonight, and your anime and manga lists.",
   "icon": "live_tv",
   "repository": "satorusaka/haku-anilist",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "compatibility": {
     "serverMajor": 1,
-    "haku": "0.2.1"
+    "haku": "0.3.0"
   },
-  "sdk": "0.7.0",
+  "sdk": "0.8.0",
   "iconFile": {
     "path": "release/icon.png",
     "sha256": "d5f290c089936d74ed3e04312d6a59bcfd5f815ebac7781de538f2b1e58f97fd"
@@ -63,6 +63,12 @@
     {
       "path": "release/satorusaka.anilist.updates.widget.json",
       "sha256": "e4a1ce7081182c246912c2951d7d1257db98627daf3ea0f2b977b87739001c86"
+    }
+  ],
+  "complications": [
+    {
+      "path": "release/satorusaka.anilist.next-reading.complication.json",
+      "sha256": "5597449401706c0b51f189ee86b0a39ca0842065cde45c8c25af64074ead2077"
     }
   ],
   "capabilities": [
